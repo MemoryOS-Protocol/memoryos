@@ -51,9 +51,11 @@ export function createGrant(params: {
   userPublicKey: string;
   signature: string;
   grantId?: string;
+  createdAt?: string;
 }): PermissionGrant {
   const grantId = params.grantId ?? uuidv4();
-  const createdAt = new Date().toISOString();
+  // Use client-provided createdAt so the signature verification matches what the client signed
+  const createdAt = params.createdAt ?? new Date().toISOString();
 
   const payload = canonicalBytes({
     grantId,

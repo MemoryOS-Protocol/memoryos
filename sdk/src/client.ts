@@ -24,6 +24,7 @@ import {
   buildWriteRequest,
   buildQueryRequest,
   type MemoryObjectInput,
+  type MemoryObject,
   type WriteResult,
   type QueryResult,
   type StateSnapshot,
@@ -249,6 +250,7 @@ export async function grantPermission(
       agentId: params.agentId,
       scopes: [...params.scopes],
       expiresAt: params.expiresAt ?? null,
+      createdAt,
       signature,
     })
   );
@@ -276,13 +278,17 @@ export async function listMemory(
 
   const path = `/v1/memory?${params}`;
   const headers = buildHeaders(config, "GET", path, "", now);
-  const response = await sendRequest<{ readonly objects: readonly QueryResult[] }>(
+  const response = await sendRequest<{ readonly objects: readonly MemoryObject[] }>(
     config.nodeUrl,
     "GET",
     path,
     headers
   );
-  return response.objects;
+  // The list endpoint returns raw MemoryObject[] — wrap to match QueryResult shape
+  return response.objects.map((obj) => ({
+    memoryObject: obj as unknown as Readonly<Record<string, unknown>>,
+    relevanceScore: (obj as { importance?: number }).importance ?? 0.5,
+  }));
 }
 
 // ── Convenience: bound API object (not a class — just a plain object) ─────────

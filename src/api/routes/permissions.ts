@@ -9,7 +9,8 @@ const GrantBody = z.object({
   scopes: z.array(z.string()).min(1),
   expiresAt: z.string().datetime().nullable().optional(),
   signature: z.string(),
-  grantId: z.string().uuid().optional(), // client may pre-generate the grant ID
+  grantId: z.string().uuid().optional(),
+  createdAt: z.string().datetime().optional(), // client-generated so signature matches
 });
 
 export const permissionsRouter = new Hono();
@@ -34,6 +35,7 @@ permissionsRouter.post("/v1/permissions/grant", async (c) => {
       userPublicKey,
       signature: body.data.signature,
       grantId: body.data.grantId,
+      createdAt: body.data.createdAt,
     });
 
     return c.json(grant, 201);
