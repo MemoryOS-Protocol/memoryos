@@ -1,0 +1,53 @@
+{
+  "name": "@memoryos/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for the MemoryOS Protocol — user-owned AI memory",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ai",
+    "memory",
+    "agents",
+    "memoryos",
+    "llm",
+    "langchain",
+    "openai",
+    "claude",
+    "typescript"
+  ],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/memoryos/memoryos",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/memoryos/memoryos.git",
+    "directory": "sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/memoryos/memoryos/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "tweetnacl": "^1.0.3",
+    "tweetnacl-util": "^0.15.1",
+    "bs58": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

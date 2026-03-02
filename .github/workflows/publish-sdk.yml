@@ -1,0 +1,56 @@
+name: Publish SDK to npm
+
+# Trigger by pushing a version tag: git tag sdk-v0.2.0 && git push --tags
+on:
+  push:
+    tags:
+      - "sdk-v*"
+
+jobs:
+  publish:
+    name: Build and publish @memoryos/sdk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write  # for npm provenance
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Setup Node.js (required for npm publish)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Install SDK dependencies
+        run: bun install
+        working-directory: sdk
+
+      - name: Build SDK
+        run: bun run build
+        working-directory: sdk
+
+      - name: Extract version from tag
+        id: version
+        run: echo "version=${GITHUB_REF_NAME#sdk-v}" >> $GITHUB_OUTPUT
+
+      - name: Bump package.json version to match tag
+        run: |
+          node -e "
+            const fs = require('fs');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            pkg.version = '${{ steps.version.outputs.version }}';
+            fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+          "
+        working-directory: sdk
+
+      - name: Publish to npm
+        run: npm publish --access public --provenance
+        working-directory: sdk
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

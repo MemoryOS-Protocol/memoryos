@@ -1,0 +1,20 @@
+{
+  "name": "memoryos-langchain-example",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "MemoryOS × LangChain integration example",
+  "scripts": {
+    "start": "npx tsx memory-store.ts"
+  },
+  "dependencies": {
+    "@langchain/core": "^0.3.0",
+    "@langchain/openai": "^0.3.0",
+    "@memoryos/sdk": "^0.1.0",
+    "langchain": "^0.3.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "typescript": "^5.7.0"
+  }
+}

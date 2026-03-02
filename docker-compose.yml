@@ -1,0 +1,62 @@
+version: "3.9"
+
+# MemoryOS — Self-hosted stack
+# Run with: docker-compose up
+#
+# Services:
+#   memoryos   — the MemoryOS node (TypeScript/Fastify)
+#   qdrant     — vector store for semantic memory search
+#
+# Data is persisted in Docker volumes:
+#   memoryos_data  — SQLite database
+#   qdrant_data    — vector index
+
+services:
+  memoryos:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      NODE_NAME: ${NODE_NAME:-my-memoryos-node}
+      DATABASE_URL: file:/data/memoryos.db
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_API_KEY: ""
+      QDRANT_COLLECTION: memoryos
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      EMBEDDING_MODEL: text-embedding-3-small
+      EMBEDDING_DIMENSIONS: "1536"
+      NODE_SECRET: ${NODE_SECRET:-change-me}
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      LOG_LEVEL: info
+    volumes:
+      - memoryos_data:/data
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:6333/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  memoryos_data:
+  qdrant_data:
