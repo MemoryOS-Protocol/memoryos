@@ -1,5 +1,5 @@
 {
-  "name": "@memoryos/sdk",
+  "name": "@memoryos-protocol/sdk",
   "version": "0.1.0",
   "description": "TypeScript SDK for the MemoryOS Protocol — user-owned AI memory",
   "type": "module",

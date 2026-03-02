@@ -1,4 +1,4 @@
-# Getting Started with MemoryOS
+Great, now we're all set up. do we have an examples page and then I want to also# Getting Started with MemoryOS
 
 This guide gets you from zero to a running MemoryOS node with a connected agent in under 10 minutes.
 
@@ -37,7 +37,7 @@ bun src/index.ts
 ## 2. Install the SDK
 
 ```bash
-npm install @memoryos/sdk
+npm install @memoryos-protocol/sdk
 ```
 
 ---
@@ -47,7 +47,7 @@ npm install @memoryos/sdk
 This is the full first-run flow in one block. Run it once per user — save the keypair output somewhere secure.
 
 ```typescript
-import { generateKeypair, createAccount, grantPermission } from "@memoryos/sdk";
+import { generateKeypair, createAccount, grantPermission } from "@memoryos-protocol/sdk";
 
 const NODE_URL = "http://localhost:3000";
 
@@ -75,7 +75,7 @@ console.log("Grant ID:", grant.grantId); // SAVE THIS — your agent needs it
 ## 4. Connect and write memory
 
 ```typescript
-import { connect } from "@memoryos/sdk";
+import { connect } from "@memoryos-protocol/sdk";
 
 const mem = connect({
   nodeUrl: "http://localhost:3000",

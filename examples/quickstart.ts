@@ -9,7 +9,7 @@
  *   docker-compose up -d   (starts the node on localhost:3000)
  */
 
-import { generateKeypair, createAccount, grantPermission, connect } from "@memoryos/sdk";
+import { generateKeypair, createAccount, grantPermission, connect } from "@memoryos-protocol/sdk";
 
 const NODE_URL = process.env.MEMORYOS_NODE_URL ?? "http://localhost:3000";
 

@@ -1,9 +1,9 @@
-# @memoryos/sdk
+# @memoryos-protocol/sdk
 
 TypeScript SDK for the [MemoryOS Protocol](https://github.com/memoryos/memoryos) — user-owned, cryptographically verifiable AI memory.
 
 ```bash
-npm install @memoryos/sdk
+npm install @memoryos-protocol/sdk
 ```
 
 Works in Node.js 18+, Bun, Deno, and modern browsers. Zero ORM, zero framework dependencies.
@@ -13,7 +13,7 @@ Works in Node.js 18+, Bun, Deno, and modern browsers. Zero ORM, zero framework d
 ## Quickstart
 
 ```typescript
-import { generateKeypair, createAccount, grantPermission, connect } from "@memoryos/sdk";
+import { generateKeypair, createAccount, grantPermission, connect } from "@memoryos-protocol/sdk";
 
 const NODE_URL = "http://localhost:3000"; // or https://your-node.memoryos.com
 
@@ -103,7 +103,7 @@ await mem.import(snapshot)      // import from another node
 ### Individual functions (full control)
 
 ```typescript
-import { writeMemory, queryMemory, exportAccount } from "@memoryos/sdk";
+import { writeMemory, queryMemory, exportAccount } from "@memoryos-protocol/sdk";
 
 const config = { nodeUrl, userId, privateKey, grantId };
 
@@ -116,7 +116,7 @@ const results = await queryMemory(config, "what tools does this user prefer?");
 All builders take explicit clock and ID inputs so your tests are deterministic.
 
 ```typescript
-import { buildMemoryObject, buildWriteRequest, buildAuthHeader } from "@memoryos/sdk";
+import { buildMemoryObject, buildWriteRequest, buildAuthHeader } from "@memoryos-protocol/sdk";
 
 const obj = buildMemoryObject(
   { type: "fact", payload: { statement: "test", tags: [] } },
@@ -129,7 +129,7 @@ const obj = buildMemoryObject(
 ### Cryptographic identity
 
 ```typescript
-import { generateKeypair, deriveUserId, signMessage, verifySignature } from "@memoryos/sdk";
+import { generateKeypair, deriveUserId, signMessage, verifySignature } from "@memoryos-protocol/sdk";
 
 const keypair = generateKeypair();       // Ed25519 keypair
 const userId = deriveUserId(publicKey);  // deterministic — SHA-256 of public key, base58-encoded

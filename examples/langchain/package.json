@@ -10,7 +10,7 @@
   "dependencies": {
     "@langchain/core": "^0.3.0",
     "@langchain/openai": "^0.3.0",
-    "@memoryos/sdk": "^0.1.0",
+    "@memoryos-protocol/sdk": "^0.1.0",
     "langchain": "^0.3.0"
   },
   "devDependencies": {

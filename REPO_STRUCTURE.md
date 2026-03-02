@@ -72,7 +72,7 @@ memoryos/                          ← root monorepo
 │           ├── account.ts         ← POST /v1/account/export|import
 │           └── node.ts            ← GET /v1/node/info, /v1/health, /v1/audit
 │
-├── sdk/                           ← @memoryos/sdk — TypeScript SDK (npm publishable)
+├── sdk/                           ← @memoryos-protocol/sdk — TypeScript SDK (npm publishable)
 │   ├── package.json
 │   ├── tsconfig.json
 │   └── src/

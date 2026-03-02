@@ -48,7 +48,7 @@ Memory comes in six forms:
 Any agent — Claude, a LangChain pipeline, your own code — queries this memory through a single standardized API. They don't need to know where it lives. They just ask.
 
 ```typescript
-import { connect } from "@memoryos/sdk";
+import { connect } from "@memoryos-protocol/sdk";
 
 const mem = connect({ nodeUrl, userId, privateKey, grantId });
 
@@ -153,7 +153,7 @@ docker-compose up
 ```
 
 ```typescript
-import { generateKeypair, createAccount, grantPermission, connect } from "@memoryos/sdk";
+import { generateKeypair, createAccount, grantPermission, connect } from "@memoryos-protocol/sdk";
 
 const keypair = generateKeypair();
 await createAccount("http://localhost:3000", keypair);

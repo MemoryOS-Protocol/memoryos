@@ -8,7 +8,7 @@
  * and is cryptographically owned by the user.
  *
  * Install:
- *   npm install @langchain/core @memoryos/sdk
+ *   npm install @langchain/core @memoryos-protocol/sdk
  *
  * Usage:
  *   See the example at the bottom of this file.
@@ -23,7 +23,7 @@ import {
   generateKeypair,
   type NodeConfig,
   type QueryResult,
-} from "@memoryos/sdk";
+} from "@memoryos-protocol/sdk";
 
 // ── MemoryOSChatMessageHistory ─────────────────────────────────────────────────
 

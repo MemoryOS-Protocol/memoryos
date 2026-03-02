@@ -27,7 +27,7 @@ Everything in Phase 1 is designed to make that integration as frictionless as po
 ```bash
 # Should work in under 5 minutes
 docker-compose up
-npm install @memoryos/sdk
+npm install @memoryos-protocol/sdk
 ```
 
 **Content to ship on day 1:**
@@ -77,7 +77,7 @@ npm install @memoryos/sdk
 - Form a working group with early adopters
 - Define the certification process for "MemoryOS-compatible" nodes
 
-**The goal at this stage:** When someone builds a new AI agent, they don't think twice — they just reach for `@memoryos/sdk` the same way they reach for `stripe` for payments.
+**The goal at this stage:** When someone builds a new AI agent, they don't think twice — they just reach for `@memoryos-protocol/sdk` the same way they reach for `stripe` for payments.
 
 ---
 

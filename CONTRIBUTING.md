@@ -53,7 +53,7 @@ memoryos/
 │   ├── permissions/   # Permission graph
 │   ├── audit/         # Hash-chained audit log
 │   └── db/            # bun:sqlite — raw SQL, no ORM
-├── sdk/               # @memoryos/sdk (pure TypeScript, ships to npm)
+├── sdk/               # @memoryos-protocol/sdk (pure TypeScript, ships to npm)
 │   └── src/
 ├── examples/          # Integration examples
 │   ├── quickstart.ts

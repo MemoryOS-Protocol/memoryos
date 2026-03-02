@@ -7,7 +7,7 @@
  *   3. After the response, save anything worth remembering
  *
  * Install:
- *   npm install openai @memoryos/sdk
+ *   npm install openai @memoryos-protocol/sdk
  *
  * Run:
  *   OPENAI_API_KEY=sk-... bun examples/openai/with-memory.ts
@@ -21,7 +21,7 @@ import {
   connect,
   type NodeConfig,
   type QueryResult,
-} from "@memoryos/sdk";
+} from "@memoryos-protocol/sdk";
 
 const NODE_URL = process.env.MEMORYOS_NODE_URL ?? "http://localhost:3000";
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });

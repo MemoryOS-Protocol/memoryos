@@ -1,11 +1,11 @@
 /**
- * @memoryos/sdk — TypeScript SDK for the MemoryOS Protocol
+ * @memoryos-protocol/sdk — TypeScript SDK for the MemoryOS Protocol
  *
  * Built entirely with pure functions. No classes, no `new`, no `this`.
  *
  * ── Quick start (connect shorthand) ────────────────────────────────────────
  *
- *   import { connect, generateKeypair } from "@memoryos/sdk";
+ *   import { connect, generateKeypair } from "@memoryos-protocol/sdk";
  *
  *   const keypair = generateKeypair();
  *   const mem = connect({
@@ -21,14 +21,14 @@
  *
  * ── Individual functions (full control) ────────────────────────────────────
  *
- *   import { writeMemory, queryMemory, exportAccount } from "@memoryos/sdk";
+ *   import { writeMemory, queryMemory, exportAccount } from "@memoryos-protocol/sdk";
  *
  *   const config = { nodeUrl, userId, privateKey, grantId };
  *   await writeMemory(config, { type: "fact", payload: { statement: "I prefer TypeScript" } });
  *
  * ── Pure builders (great for tests) ────────────────────────────────────────
  *
- *   import { buildMemoryObject, buildQueryRequest, buildAuthHeader } from "@memoryos/sdk";
+ *   import { buildMemoryObject, buildQueryRequest, buildAuthHeader } from "@memoryos-protocol/sdk";
  *
  *   // All clock/randomness inputs are explicit — no mocking needed
  *   const obj = buildMemoryObject(input, userId, "fixed-uuid", "2026-01-01T00:00:00Z");
